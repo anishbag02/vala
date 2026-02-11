@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riya </title>
+
+<style>
+body {
+    background-color: #FFC0CB;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+/* Main card */
+.container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 400px;
+    width: 85%;
+}
+
+/* Image container */
+.gif-container {
+    display: flex;
+    justify-content: center;
+}
+
+.gif-container img {
+    width: 100%;
+    max-width: 280px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 1.6rem;
+    margin: 10px 0 15px 0;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background-color: #888;
+    color: white;
+}
+
+/* Shake animation */
+.shake {
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/* Celebration page */
+#celebrationPage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ff4d6d;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#celebrationPage h1 {
+    font-size: 3rem;
+}
+
+.heart-float {
+    font-size: 5rem;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.love-message {
+    padding-top: 120px;
+    max-width: 750px;
+    padding: 30px;
+    text-align: center;
+    font-size: 19px;
+    line-height: 1.9;
+    color: white;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.15);
+    border-radius: 150px;
+    backdrop-filter: blur(10px);
+}
+
+.signature {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #aaa;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContainer">
+    <p class="signature">Made with ❤️ by Anish Bag</p>
+
+    <!-- This image will show first (flower) -->
+    <div class="gif-container">
+        <img id="displayGif" src="flower.jpg" alt="Flower">
+    </div>
+    
+    <h1 id="questionText">нєу яιуα, ωιℓℓ уσυ вє му ναℓєηтιηє? 🥺</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<div id="celebrationPage">
+    <div class="heart-float">❤️</div>
+    <p class="love-message">“আজকের এই মুহূর্তটা আমার জীবনের সবচেয়ে সুন্দর মুহূর্তগুলোর একটি। তুমি ‘হ্যাঁ’ বলার সাথে সাথেই আমার পৃথিবীটা যেন আরও রঙিন হয়ে গেল। 
+         তোমার হাসি, তোমার কথা, তোমার ছোট ছোট অভিমান — সবকিছুই আমার কাছে ভীষণ প্রিয়।
+        I promise to always respect you, love you, and cherish you. I want to hold your hand tightly through every path of life. When you are by my side,
+        everything feels possible. Thank you for being my Valentine. From today onward, every day will be a story of our love.” ❤️</P>
+    <img src="https://media.tenor.com/S86i6yDyKQzONVK7Fd/peach-goma-love.gif"
+         style="width: 250px; border-radius: 20px;">
+</div>
+
+<script>
+const noMessages = [
+    
+    "Please think again!",
+    "Ek aur baar soch lo!",
+    "ফুচকা খাওয়াবো তোমাকে",
+    "Beautiful please maan jao!",
+    "ঘুরতে নিয়ে যাবো সাইকেল এ করে !",
+    "I'm gonna cry...",
+    "You're breaking my heart! 💔",
+    "Pretty please? 🥺",
+    "রান্না করে খাওয়াবে তোমাকে 🍳"
+];
+
+let messageIndex = 0;
+
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const questionText = document.getElementById('questionText');
+const mainImg = document.getElementById('displayGif');
+const mainContainer = document.getElementById('mainContainer');
+const celebrationPage = document.getElementById('celebrationPage');
+
+noBtn.addEventListener('click', () => {
+    if (messageIndex < noMessages.length) {
+        questionText.innerText = noMessages[messageIndex];
+        messageIndex++;
+
+        yesBtn.classList.add('shake');
+
+        // Change flower to sad GIF
+        mainImg.src = "https://media1.tenor.com/m/Sn0nQ5dvHm4AAAAC/%EB%AA%A8%EC%B0%8C%EB%83%A5-%EB%88%88%EB%AC%BC.gif";
+    }
+});
+
+// Escape No button after messages end
+noBtn.addEventListener('mouseover', () => {
+    if (messageIndex >= noMessages.length) {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    }
+});
+
+yesBtn.addEventListener('click', () => {
+    mainContainer.style.display = 'none';
+    celebrationPage.style.display = 'flex';
+});
+</script>
+
+</body>
+</html>
